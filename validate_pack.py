@@ -66,7 +66,7 @@ def main():
             name = m.group(1)
             if name in known or name in {"sqlcmd", "npm", "npx", "git", "python", "db"}:
                 continue
-            if re.fullmatch(r"[a-z]+-[a-z-]+", name) and name.startswith(("browser-", "test-", "work-", "bug-", "known-", "module-", "feature-", "business-", "mockup-", "db-", "checkin-", "persona-", "user-", "first-", "ux-", "copy-", "accessibility-", "mobile-", "friction-")):
+            if re.fullmatch(r"[a-z]+-[a-z-]+", name) and name.startswith(("browser-", "test-", "work-", "bug-", "known-", "module-", "feature-", "business-", "mockup-", "db-", "checkin-", "persona-", "user-", "first-", "ux-", "copy-", "accessibility-", "mobile-", "friction-", "repo-", "dep-", "secret-", "runtime-", "project-", "portfolio-", "actions-")):
                 problems.append(f"{f}: references unknown skill '{name}'")
 
     if not (root / "project-profile.md").exists():

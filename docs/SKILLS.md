@@ -1,6 +1,6 @@
 # Portable Skills Pack
 
-Twenty-three reusable agent skills, written to work on any codebase. Everything that is specific to one system (environments, ports, branch names, commit tags, database rules, accounts) lives in one file, the **project profile**, which every skill reads. Fill it in once per project; the skills need no other edits.
+Thirty-one reusable agent skills, written to work on any codebase. Everything that is specific to one system (environments, ports, branch names, commit tags, database rules, accounts) lives in one file, the **project profile**, which every skill reads. Fill it in once per project; the skills need no other edits.
 
 How to install and adapt the pack: see `INSTRUCTIONS.md`. The files themselves live in `../pack/.claude/`.
 
@@ -46,6 +46,21 @@ How to install and adapt the pack: see `INSTRUCTIONS.md`. The files themselves l
 |---|---|
 | `module-qa` | Verified Q&A per module for agents, users and the team |
 | `work-log` | Timestamped log of each task and the skills used |
+
+## Maintenance (across many repos)
+
+Read-only by default: they report first and change nothing until asked. Folders and notification settings come from the profile sections "Maintenance sweeps" and "Notifications".
+
+| Skill | Purpose |
+|---|---|
+| `repo-sweep` | One table of git state for every repo: uncommitted, unpushed, behind, no remote, duplicate clones (+ `sweep.sh`) |
+| `dep-audit` | `npm audit` and `pip-audit` across projects, with which fixes avoid a major bump |
+| `secret-guard` | Secret and ignore-file check before a push or before making a repo public; never prints a value |
+| `runtime-watch` | Node and Python versions pinned in installs, Dockerfiles, CI and hosts versus current releases |
+| `project-handover` | Runs the four above and writes a dated handover that is compared with the last one |
+| `portfolio-sync` | Finds portfolio pages that have fallen behind their projects and drafts the updates |
+| `actions-to-quests` | Turns a list of action items into task-tracker items without duplicates (needs the quest-log MCP server) |
+| `notify` | One short push when a long job finishes, fails or needs you (needs a command in the profile) |
 
 The project profile (`project-profile.md`) is the one file you fill in per project.
 

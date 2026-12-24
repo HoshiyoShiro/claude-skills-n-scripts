@@ -64,5 +64,18 @@ Kill only processes belonging to this project.
 - **Personas:** `docs/personas.md`
 - **UX history:** `docs/ux-history/`
 
+## Maintenance sweeps (optional)
+Used by `repo-sweep`, `dep-audit`, `runtime-watch`, `secret-guard`, `project-handover` and `portfolio-sync`, which look across several projects at once.
+- **Projects root:** <folder that holds all your repos, for example `~/projects`>
+- **Excluded folders:** <third-party clones, model files, scratch folders: skipped by every sweep>
+- **Off-limits folders:** <credential stores or work-secret folders the sweeps must never open>
+- **Portfolio folder:** <path of your portfolio site, if you keep one>
+- **Portfolio page map:** <only where a page name differs from the folder name, for example `site-page.html -> folder-name`>
+- **Task tracker (optional):** <for `actions-to-quests`: the quest-log MCP server name, or none>
+
+## Notifications (optional)
+Used by `notify`. Leave empty to turn push notifications off.
+- **Notification command:** <for example `curl -s -H "Title: {tag}" -d "{message}" https://ntfy.sh/<your-private-topic>`; placeholders `{message}`, `{tag}`, `{severity}`>
+
 ## User simulation (optional)
 If the system has users that arrive through channels you cannot log into (chat widget, messaging apps, email), note here how tests can simulate them (a skill name, a script, a webhook), and which ids are safe fake ids.
